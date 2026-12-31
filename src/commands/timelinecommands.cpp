@@ -1075,6 +1075,7 @@ void MoveClipCommand::undo()
     }
     if (m_rippleMarkers && m_markersModified == 1) {
         m_markersModel.doReplace(m_markers);
+        m_markersModified = -1; // Shift them again on redo
     }
     // Select the original clips after undo.
     QList<QPoint> selection;

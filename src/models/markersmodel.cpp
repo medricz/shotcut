@@ -385,7 +385,7 @@ void MarkersModel::doShift(int shiftPosition, int shiftAmount)
                     marker.start += shiftAmount;
                     marker.end += shiftAmount;
                     markerToProperties(marker, markerProperties.data(), m_producer);
-                    int markerIndex = m_keys[i];
+                    int markerIndex = keyIndex(i);
                     if (minIndex == -1 || markerIndex < minIndex)
                         minIndex = markerIndex;
                     if (maxIndex == -1 || markerIndex > maxIndex)
