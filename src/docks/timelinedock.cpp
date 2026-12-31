@@ -4375,8 +4375,8 @@ bool TimelineDock::trimClipOut(int trackIndex, int clipIndex, int delta, bool ri
     } else if (m_model.trimClipOutValid(trackIndex, clipIndex, delta, ripple || roll)) {
         if (!m_undoHelper) {
             m_undoHelper.reset(new UndoHelper(m_model));
-            if (!ripple)
-                m_undoHelper->setHints(UndoHelper::SkipXML);
+            // Rippling also changes the inside of a transition on the right
+            m_undoHelper->setHints(ripple ? UndoHelper::RestoreTracks : UndoHelper::SkipXML);
             m_undoHelper->recordBeforeState(
                 Settings.timelineRippleAllTracks() ? QSet<int>() : QSet<int>{trackIndex});
         }

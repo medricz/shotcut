@@ -1517,8 +1517,8 @@ void TrimClipOutCommand::redo()
     if (m_redo) {
         m_undoHelper.reset(new UndoHelper(m_model));
         m_undoHelper->setText(text());
-        if (!m_ripple)
-            m_undoHelper->setHints(UndoHelper::SkipXML);
+        // Rippling also changes the inside of a transition on the right
+        m_undoHelper->setHints(m_ripple ? UndoHelper::RestoreTracks : UndoHelper::SkipXML);
         m_undoHelper->recordBeforeState(m_rippleAllTracks ? QSet<int>() : QSet<int>{m_trackIndex});
         m_clipIndex
             = m_model.trimClipOut(m_trackIndex, m_clipIndex, m_delta, m_ripple, m_rippleAllTracks);
