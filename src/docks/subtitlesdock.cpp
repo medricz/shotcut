@@ -619,8 +619,9 @@ void SubtitlesDock::editSubtitleTrack()
                     return;
                 }
             } else {
-                if (dialog.getName() == track.name) {
-                    MAIN.showStatusMessage(tr("Subtitle track already exists: %1").arg(track.name));
+                if (dialog.getName() == tracks[t].name) {
+                    MAIN.showStatusMessage(
+                        tr("Subtitle track already exists: %1").arg(tracks[t].name));
                     return;
                 }
             }
